@@ -116,11 +116,12 @@ h2.page-header {
   display: -webkit-flex;
   flex-wrap: wrap;
 }*/
-@media (min-width: 992px) {
+@media (min-width: 768px) {
    .equal{
         display: -ms-flexbox;
         display: -webkit-flex;
         display: flex;
+        flex-wrap: wrap;
     }
 }
 /* add horizontal scoll on code blocks */
