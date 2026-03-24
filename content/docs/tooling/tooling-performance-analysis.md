@@ -61,11 +61,27 @@ Fundamental events should give you an insight in the overhead of preCICE as well
 Fundamental events are:
 
 * `_GLOBAL` time spent from the initialization of the events framework to the finalization. Starts in the construction of the participant and ends in finalize or the destructor.
+* `accelerate` time spent computing the data acceleration (e.g., IQN methods).
+* `advance` time spent in preCICE `advance()`. This includes data mapping, data transfer, acceleration.
+* `advanceCoupling` time spent resolving the coupling scheme logic inside `advance()`.
+* `com.initializeIntraCom` time spent setting up the intra-participant communication.
+* `com.initializeMPI` time spent initializing MPI in the participant.
+* `configure` time spent reading and parsing the configuration file.
 * `construction` time spent in construction of the Participant, including configuration and setting up the intra-communication of each participant.
-* `solver.initialize` time spent in the solver until `initialize()` is called. This normally includes setting meshes, defining initial data and preparing the solver.
-* `initialize()` time spent in preCICE `initialize()`. This includes establishing communication between participants, mesh and data transfer, as well as mapping computation.
+* `finalize` time spent finalizing the preCICE Participant.
+* `initialize` time spent in preCICE `initialize()`. This includes establishing communication between participants, mesh and data transfer, as well as mapping computation.
+* `initializeCouplingScheme` time spent setting up the coupling scheme during initialization.
+* `m2n.acceptPrimaryRankConnection.` time spent accepting the connection from a primary rank.
+* `m2n.requestPrimaryRankConnection.` time spent requesting a connection to a primary rank.
+* `mapping` time spent evaluating data mappings.
+* `receiveConvergence` time spent receiving convergence information.
+* `reinitialize` time spent in preCICE `advance()` when the timestep is repeated (e.g., in implicit coupling).
+* `sendConvergence` time spent sending convergence information.
 * `solver.advance` time spent in the solver between `advance()` calls, including the time between `initialize()` and the first `advance()` call.
-* `advance()` time spent in preCICE `advance()`. This includes data mapping, data transfer, acceleration.
+* `solver.initialize` time spent in the solver until `initialize()` is called. This normally includes setting meshes, defining initial data and preparing the solver.
+* `syncTimestep` time spent synchronizing the time step size.
+* `waitAndReceiveData` time spent waiting for and receiving data from another participant.
+* `waitAndSendData` time spent waiting for data sending to complete.
 
 ## Full API-profiling
 
