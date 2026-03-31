@@ -44,3 +44,29 @@ Since its first commit in 2008, preCICE has been developed by three generations 
 Some of the people that have significantly contributed to repositories of preCICE on GitHub (arbitrary order):
 
 {% include community_spotlight.html %}
+
+## Community Metrics
+
+We are proud of our active and growing community. Here are some automatically generated statistics about the preCICE ecosystem:
+
+**precice/precice (Core)**
+<br>
+![GitHub Repo stars](https://img.shields.io/github/stars/precice/precice?style=flat-square&logo=github)
+![GitHub contributors](https://img.shields.io/github/contributors/precice/precice?style=flat-square&logo=github)
+![GitHub Release](https://img.shields.io/github/v/release/precice/precice?style=flat-square&logo=github)
+![GitHub last commit](https://img.shields.io/github/last-commit/precice/precice?style=flat-square&logo=github)
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/precice/precice/total?style=flat-square&logo=github)
+
+**precice/tutorials**
+<br>
+![GitHub Repo stars](https://img.shields.io/github/stars/precice/tutorials?style=flat-square&logo=github)
+![GitHub contributors](https://img.shields.io/github/contributors/precice/tutorials?style=flat-square&logo=github)
+![GitHub last commit](https://img.shields.io/github/last-commit/precice/tutorials?style=flat-square&logo=github)
+
+**preCICE Forum (Discourse)**
+<br>
+![Discourse users](https://img.shields.io/discourse/users?server=https%3A%2F%2Fprecice.discourse.group&style=flat-square&logo=discourse)
+![Discourse topics](https://img.shields.io/discourse/topics?server=https%3A%2F%2Fprecice.discourse.group&style=flat-square&logo=discourse)
+
+<br>
+For analytics of our website, visit our [Plausible Analytics dashboard](https://plausible.io/precice.org).
