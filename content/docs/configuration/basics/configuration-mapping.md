@@ -156,6 +156,31 @@ To configure the executor, an additional subtag can be used in the mapping confi
 
 More details on the feature can be found in [Schneider et al. 2023](https://doi.org/10.23967/c.coupled.2023.016).
 
+## Volume coupling
+
+Historically, preCICE has been predominately used for surface coupling (e.g., Fluid-Structure Interaction at a 2D boundary). However, preCICE fully supports **volume coupling**, where the coupled domain is an overlapping 3D region of space rather than a boundary surface. This is common in applications such as conjugate heat transfer in porous media, fluid-fluid coupling, or overlapping domain decomposition.
+
+When configuring mapping for volume coupling, the underlying concepts (`conservative` vs `consistent` constraints, `read` vs `write` directions) remain the same. The main difference lies in the choice of the mapping method, as some methods are specifically designed for or scale better in 3D volumes.
+
+### Recommended mapping methods for volume coupling
+
+When mapping over a volume (a 3D point cloud), you can choose between projection-based methods and kernel (RBF) methods:
+
+1. **Kernel methods (RBF)**:
+   Any Radial Basis Function (`mapping:rbf`) mapping works natively out of the box for volumes, as RBFs only require point coordinates and do not need any mesh connectivity (elements).
+   * For small volume meshes, global RBF methods (`rbf-global-direct` or `rbf-global-iterative`) provide high accuracy.
+   * For **large volume meshes**, global RBFs become computationally prohibitive. You should use the **Partition of Unity Method (`rbf-pum-direct`)** instead. It breaks the 3D volume down into smaller clusters and scales remarkably well for massive point clouds.
+
+2. **Projection-based methods**:
+   * **`nearest-neighbor`**: This is the simplest and fastest method. It works natively on 3D point clouds without connectivity but is only 1st-order accurate. It is often the best starting point for volume coupling.
+   * **`linear-cell-interpolation`**: If you need higher accuracy from a projection method in a volume, you must use `linear-cell-interpolation`. Unlike `nearest-projection` (which projects onto 2D surface elements), `linear-cell-interpolation` interpolates inside 3D volumetric elements (tetrahedra). Consequently, your adapter must define volumetric mesh connectivity (via `setMeshTetrahedrons` etc.) for this mapping to work.
+
+### Summary
+* **Quick start**: Use `nearest-neighbor` or a simple `mapping:rbf` (for small meshes).
+* **Production / Large scale**: Define volumetric connectivity and use `linear-cell-interpolation`, or use `rbf-pum-direct` if connectivity is unavailable.
+
+For configuration details of these mapping methods, see the respective sections on [kernel methods](#kernel-methods) and [projection-based methods](#projection-based-methods).
+
 ## Geometric multiscale mapping
 
 Geometric multiscale mapping enables the coupling of dimensionally heterogeneous participants, e.g., 1D-2D, 1D-3D, or 2D-3D solver combinations.
